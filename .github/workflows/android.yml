@@ -15,16 +15,19 @@ jobs:
 
     steps:
       - name: Checkout project
-        uses: actions/checkout@v4
-
-      - name: Set up Java
-        uses: actions/setup-java@v4
+        - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: |
+            platform-tools
+            platforms;android-35
+            build-tools;35.0.0
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Android SDK
-        run: |
+      - name: Build APK
+        run: ./gradlew assembleDebug
           yes | sdkmanager --licenses
           sdkmanager --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
