@@ -33,7 +33,8 @@ jobs:
           fi
 
           cp -a "$SRC"/. .
-          rm -rf extracted
+          rm -f .github/workflows/android.yml
+          rm -rf extracted 
           rm -f "$ZIP"
 
       - name: Save extracted files
